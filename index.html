@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vitinho da Navalha - v13.5 Neon Edition</title>
+    <style>
+        :root {
+            --bg: #08080a;
+            --card: #141418;
+            --accent: #00E5FF;
+            --accent-glow: rgba(0, 229, 255, 0.4);
+            --success: #39FF14;
+            --danger: #ff4d4d;
+            --warning: #ffbd21;
+            --text: #ffffff;
+            --subtext: #94a3b8;
+            --border: #26262e;
+            --btn-grad: linear-gradient(135deg, #00E5FF, #0099FF);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 18px 20px;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            font-weight: 900;
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        nav {
+            display: flex;
+            background: var(--card);
+            padding: 5px;
+            gap: 5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 14px 5px;
+            border: none;
+            background: transparent;
+            color: var(--subtext);
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-btn.active {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent);
+        }
+
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .section {
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 15px;
+        }
+
+        .neon-select {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            background: rgba(0, 229, 255, 0.05);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            border-radius: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            outline: none;
+            box-shadow: 0 0 15px var(--accent-glow);
+            transition: var(--transition);
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 800;
+            background: var(--btn-grad);
+            color: #000;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .client-item {
+            background: #1a1a20;
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .btn-corte-ui {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.7rem;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .btn-pagar-ui {
+            background: var(--success);
+            color: #000;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.7rem;
+            flex: 2;
+            cursor: pointer;
+        }
+
+        .history-list {
+            font-size: 0.55rem;
+            color: var(--subtext);
+            margin-top: 10px;
+            border-top: 1px dashed var(--border);
+            padding-top: 8px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.55rem;
+            font-weight: 800;
+        }
+
+        .badge-metodo {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+        }
+
+        .resumo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .delete-btn {
+            color: var(--danger);
+            background: none;
+            border: none;
+            font-size: 0.8rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>VITINHO DA NAVALHA</h2>
+    </header>
+    <nav>
+        <button class="nav-btn active" onclick="showTab('resumo', this)">Finanças</button>
+        <button class="nav-btn" onclick="showTab('clientes', this)">Cortes</button>
+        <button class="nav-btn" onclick="showTab('mensal', this)">Relatórios</button>
+        <button class="nav-btn" onclick="showTab('config', this)">Gestão</button>
+    </nav>
+
+    <main>
+        <section id="resumo" class="section active">
+            <div class="card">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="text-align:center"><small>CAIXA HOJE</small><br><span id="totalGeral"
+                            style="color:var(--success); font-weight:900; font-size:1.2rem">R$ 0,00</span></div>
+                    <div style="text-align:center"><small>A RECEBER</small><br><span id="resumoPendente"
+                            style="color:var(--danger); font-weight:900; font-size:1.2rem">R$ 0,00</span></div>
+                </div>
+            </div>
+            <div id="listaFinancasDetalhada"></div>
+        </section>
+
+        <section id="clientes" class="section">
+            <div class="card">
+                <input type="text" id="nomeCliente" placeholder="Nome do Cliente">
+                <select id="planoCliente" class="neon-select"></select>
+                <button class="btn-action" onclick="cadastrarCliente()">Lançar Serviço</button>
+            </div>
+            <div id="listaGeral"></div>
+        </section>
+
+        <section id="mensal" class="section">
+            <div id="listaMeses"></div>
+        </section>
+
+        <section id="config" class="section">
+            <div class="card">
+                <h3 style="font-size:0.75rem; margin-top:0; color:var(--accent)">ADICIONAR PLANO</h3>
+                <input type="text" id="novoPlanoNome" placeholder="Ex: Combo 4 Cortes">
+                <input type="number" id="novoPlanoPreco" placeholder="Preço R$">
+                <input type="number" id="novoPlanoCortes" placeholder="Qtd de Cortes">
+                <button class="btn-action" onclick="adicionarPlano()"
+                    style="background:none; border:1px solid var(--accent); color:var(--accent)">Salvar Plano</button>
+                <div id="listaPlanosConfig" style="margin-top:15px; font-size:0.7rem"></div>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--warning)">
+                <h3 style="font-size:0.75rem; margin-top:0; color:var(--warning)">BACKUP DE DADOS</h3>
+                <button class="btn-action" onclick="exportarDados()"
+                    style="background:var(--warning); color:#000; margin-bottom:10px; font-size:0.7rem">BAIXAR BACKUP
+                    (ARQUIVO)</button>
+                <input type="file" id="importFile" onchange="importarDados(event)" style="display:none">
+                <button class="btn-action" onclick="document.getElementById('importFile').click()"
+                    style="background:none; border:1px solid var(--warning); color:var(--warning); font-size:0.7rem">RESTAURAR
+                    BACKUP</button>
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px;">
+                <button class="btn-action"
+                    style="background:var(--warning); color:#000; margin-bottom:15px; font-weight:900"
+                    onclick="limparDia()">ENCERRAR EXPEDIENTE</button>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px">
+                    <button onclick="resetDiario()"
+                        style="background:none; border:1px solid var(--danger); color:var(--danger); padding:12px; border-radius:10px; font-weight:bold; font-size:0.6rem; cursor:pointer">LIMPAR
+                        HOJE</button>
+                    <button onclick="resetTotal()"
+                        style="background:var(--danger); border:none; color:#fff; padding:12px; border-radius:10px; font-weight:bold; font-size:0.6rem; cursor:pointer">RESET
+                        TOTAL</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modalPagamento"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:2000; align-items:center; justify-content:center;">
+        <div class="card" style="width:85%; max-width:320px; text-align:center;">
+            <h3 style="color:var(--accent); font-size:0.9rem">PAGAMENTO</h3>
+            <div style="display:grid; gap:10px">
+                <button class="btn-action" onclick="confirmarPagamento('Pix')" style="background:#12cbc4">PIX</button>
+                <button class="btn-action" onclick="confirmarPagamento('Dinheiro')"
+                    style="background:#c4e17f">DINHEIRO</button>
+                <button class="btn-action" onclick="confirmarPagamento('Débito')"
+                    style="background:#48dbfb">DÉBITO</button>
+                <button class="btn-action" onclick="confirmarPagamento('Crédito')">CRÉDITO</button>
+                <button onclick="document.getElementById('modalPagamento').style.display='none'"
+                    style="background:none; border:none; color:var(--subtext); margin-top:10px; font-size:0.7rem">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DB_KEY = 'vini_v13_5_neon';
+        let state = {
+            planos: JSON.parse(localStorage.getItem(DB_KEY + '_planos')) || { '1': { nome: "Corte Social", preco: 30, cortes: 1 } },
+            db: JSON.parse(localStorage.getItem(DB_KEY + '_db')) || [],
+            mensal: JSON.parse(localStorage.getItem(DB_KEY + '_mensal')) || {}
+        };
+
+        function save() {
+            localStorage.setItem(DB_KEY + '_planos', JSON.stringify(state.planos));
+            localStorage.setItem(DB_KEY + '_db', JSON.stringify(state.db));
+            localStorage.setItem(DB_KEY + '_mensal', JSON.stringify(state.mensal));
+            render();
+        }
+
+        function showTab(id, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+            render();
+        }
+
+        function cadastrarCliente() {
+            const n = document.getElementById('nomeCliente').value, pid = document.getElementById('planoCliente').value;
+            if (!n) return;
+            state.db.push({
+                id: Date.now(),
+                nome: n,
+                servico: state.planos[pid].nome,
+                valor: state.planos[pid].preco,
+                saldo: state.planos[pid].cortes,
+                pago: false,
+                metodo: "",
+                historico: []
+            });
+            document.getElementById('nomeCliente').value = ''; save();
+        }
+
+        function handleCorte(id) {
+            const idx = state.db.findIndex(c => c.id === id);
+            if (state.db[idx].saldo > 0) {
+                const agora = new Date();
+                const dataFormatada = `${agora.getDate()}/${agora.getMonth() + 1} às ${agora.getHours()}:${agora.getMinutes().toString().padStart(2, '0')}`;
+                state.db[idx].saldo--;
+                state.db[idx].historico.push(dataFormatada);
+                save();
+            } else {
+                alert("Sem saldo de cortes!");
+            }
+        }
+
+        function exportarDados() {
+            const data = JSON.stringify(state);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup_barbearia_${new Date().toLocaleDateString()}.json`;
+            a.click();
+        }
+
+        function importarDados(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    state = imported;
+                    save();
+                    alert("Dados restaurados com sucesso!");
+                } catch (err) { alert("Arquivo de backup inválido."); }
+            };
+            reader.readAsText(file);
+        }
+
+        // Funções de Render e Auxiliares (mantidas e adaptadas)
+        let tempId = null;
+        function abrirModal(id) { tempId = id; document.getElementById('modalPagamento').style.display = 'flex'; }
+        function confirmarPagamento(m) {
+            const idx = state.db.findIndex(c => c.id === tempId);
+            state.db[idx].pago = true; state.db[idx].metodo = m;
+            document.getElementById('modalPagamento').style.display = 'none'; save();
+        }
+
+        function deletarCliente(id) { if (confirm("Remover cliente?")) { state.db = state.db.filter(c => c.id !== id); save(); } }
+        function deletarPlano(id) { if (confirm("Excluir plano?")) { delete state.planos[id]; save(); } }
+
+        function limparDia() {
+            if (!confirm("Encerrar dia?")) return;
+            const agora = new Date(); const chaveMes = `${agora.getMonth() + 1}/${agora.getFullYear()}`;
+            if (!state.mensal[chaveMes]) state.mensal[chaveMes] = { total: 0, Pix: 0, Dinheiro: 0, Débito: 0, Crédito: 0 };
+            state.db.filter(c => c.pago).forEach(c => {
+                state.mensal[chaveMes].total += c.valor;
+                state.mensal[chaveMes][c.metodo] = (state.mensal[chaveMes][c.metodo] || 0) + c.valor;
+            });
+            state.db = state.db.filter(c => !c.pago); save();
+        }
+
+        function resetDiario() { if (confirm("Limpar lista de hoje?")) { state.db = []; save(); } }
+        function resetTotal() { if (confirm("RESET TOTAL?")) { localStorage.clear(); location.reload(); } }
+
+        function render() {
+            document.getElementById('totalGeral').innerText = `R$ ${state.db.filter(c => c.pago).reduce((a, b) => a + b.valor, 0).toFixed(2)}`;
+            document.getElementById('resumoPendente').innerText = `R$ ${state.db.filter(c => !c.pago).reduce((a, b) => a + b.valor, 0).toFixed(2)}`;
+            document.getElementById('planoCliente').innerHTML = Object.keys(state.planos).map(id => `<option value="${id}">${state.planos[id].nome}</option>`).join('');
+
+            document.getElementById('listaPlanosConfig').innerHTML = Object.keys(state.planos).map(id => `
+                <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid #222">
+                    <span>${state.planos[id].nome} (R$ ${state.planos[id].preco})</span>
+                    <button class="delete-btn" onclick="deletarPlano('${id}')">✕</button>
+                </div>`).join('');
+
+            document.getElementById('listaFinancasDetalhada').innerHTML = state.db.filter(c => c.pago).reverse().map(c => `
+                <div class="resumo-item">
+                    <span>${c.nome.toUpperCase()}</span>
+                    <div><span class="badge badge-metodo">${c.metodo}</span> <strong style="color:var(--success)">R$ ${c.valor.toFixed(2)}</strong></div>
+                </div>`).join('');
+
+            document.getElementById('listaGeral').innerHTML = state.db.map(c => `
+                <div class="client-item">
+                    <div style="display:flex; justify-content:space-between">
+                        <strong style="font-size:0.8rem">${c.nome.toUpperCase()}</strong>
+                        <button class="delete-btn" onclick="deletarCliente(${c.id})">✕</button>
+                    </div>
+                    <div style="font-size:0.6rem; color:var(--subtext); margin: 5px 0">${c.servico}</div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-corte-ui" onclick="handleCorte(${c.id})">RESTAM: ${c.saldo}</button>
+                        ${c.pago ? `<span class="badge badge-metodo" style="flex:2; display:flex; align-items:center; justify-content:center">${c.metodo}</span>` : `<button class="btn-pagar-ui" onclick="abrirModal(${c.id})">PAGAR R$ ${c.valor}</button>`}
+                    </div>
+                    ${c.historico.length > 0 ? `<div class="history-list"><strong>Histórico:</strong> ${c.historico.join(' | ')}</div>` : ''}
+                </div>`).join('');
+
+            document.getElementById('listaMeses').innerHTML = Object.keys(state.mensal).reverse().map(mes => `
+                <div class="card" style="border-left:4px solid var(--accent)">
+                    <div style="display:flex; justify-content:space-between"><strong>MÊS ${mes}</strong> <strong style="color:var(--success)">R$ ${state.mensal[mes].total.toFixed(2)}</strong></div>
+                </div>`).join('');
+        }
+
+        function adicionarPlano() {
+            const n = document.getElementById('novoPlanoNome').value, p = parseFloat(document.getElementById('novoPlanoPreco').value), c = parseInt(document.getElementById('novoPlanoCortes').value) || 1;
+            if (!n || isNaN(p)) return;
+            state.planos[Date.now()] = { nome: n, preco: p, cortes: c };
+            save(); document.getElementById('novoPlanoNome').value = ''; document.getElementById('novoPlanoPreco').value = ''; document.getElementById('novoPlanoCortes').value = '';
+        }
+
+        window.onload = render;
+    </script>
+</body>
+
+</html>
